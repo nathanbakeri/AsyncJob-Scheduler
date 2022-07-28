@@ -126,3 +126,7 @@ class ChronoScheduler:
 
     def register_trigger(self, event: str, hook: Callable[..., Awaitable[None]]) -> None:
         self._trigger_bus.register(event, hook)
+
+    @property
+    def trigger_bus(self) -> TriggerBus:
+        return self._trigger_bus
